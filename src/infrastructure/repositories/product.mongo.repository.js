@@ -1,11 +1,11 @@
-const ProductRepository = require('../../../../domain/repositories/product.repository.interface');
-const ProductModel = require('./models/product.model');
-const Product = require('../../../../domain/entities/product.entity');
+const ProductRepository = require('../../domain/repositories/product.repository.interface');
+const ProductModel = require('./database/mongo/models/product.model');
+const Product = require('../../domain/entities/product.entity');
 
 class ProductMongoRepository extends ProductRepository {
     async getAll() {
         const products = await ProductModel.find();
-        return products.map(p => new Product(p._id.toString(), p.name, p.description, p.price, p.stock, p.category, p.imageUrl));
+        return products.map(o => new Product(p._id.toString(), p.name, p.description, p.price, p.stock, p.category, p.imageUrl));
     }
 
     async getById(id) {
